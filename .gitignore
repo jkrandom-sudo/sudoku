@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.txt
+.DS_Store
+scores.json
+sudoku_save.json
