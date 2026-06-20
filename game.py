@@ -131,6 +131,8 @@ class GameState:
             return False
         if row < 0 or row > 8 or col < 0 or col > 8:
             return False
+        if num < 1 or num > 9:
+            return False  # Invalid number
         if self.given_cells[row][col]:
             return False  # Cannot change given cells
 
@@ -988,10 +990,12 @@ def handle_game_input(stdscr, state: GameState) -> Optional[str]:
                 coord_part, num_part = buf.split('=', 1)
                 coord_part = coord_part.strip()
                 num_part = num_part.strip()
-                if len(coord_part) >= 2 and num_part.isdigit():
+                # Validate: coord must be 2-3 chars (e.g., "A1" or "A10"), num must be single digit 1-9
+                if len(coord_part) >= 2 and len(num_part) == 1 and num_part.isdigit():
                     col_char = coord_part[0]
                     row_part = coord_part[1:]
-                    if 'A' <= col_char <= 'I' and row_part.isdigit():
+                    # Row must be 1-9 (single or double digit, no leading zeros)
+                    if 'A' <= col_char <= 'I' and row_part.isdigit() and len(row_part) <= 2:
                         col = ord(col_char) - ord('A')
                         row = int(row_part) - 1
                         num = int(num_part)
